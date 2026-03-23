@@ -14,7 +14,8 @@ class ServasPage extends StatefulWidget {
   State<ServasPage> createState() => _ServasPageState();
 }
 
-class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateMixin {
+class _ServasPageState extends State<ServasPage>
+    with SingleTickerProviderStateMixin {
   late final TabController _tab;
 
   bool _loadingList = true;
@@ -91,7 +92,8 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
     });
 
     try {
-      final res = await context.read<AuthSession>().verificarServa(numero: numero);
+      final res =
+          await context.read<AuthSession>().verificarServa(numero: numero);
       if (!mounted) return;
       setState(() {
         _disponibilidade = res;
@@ -116,17 +118,22 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
 
     final modeloIds = _selectedModeloIds.toList()..sort();
     if (modeloIds.isEmpty) {
-      setState(() => _verificarError = 'Selecione ao menos um modelo disponível.');
+      setState(
+          () => _verificarError = 'Selecione ao menos um modelo disponível.');
       return;
     }
 
     setState(() => _saving = true);
     try {
-      await context.read<AuthSession>().cadastrarServa(numero: numero, modeloIds: modeloIds);
+      await context
+          .read<AuthSession>()
+          .cadastrarServa(numero: numero, modeloIds: modeloIds);
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Serva cadastrada para $numero (${modeloIds.length} modelo(s)).')),
+        SnackBar(
+            content: Text(
+                'Serva cadastrada para $numero (${modeloIds.length} modelo(s)).')),
       );
 
       setState(() {
@@ -141,14 +148,16 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
       _tab.animateTo(0);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Falha ao cadastrar: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Falha ao cadastrar: $e')));
     } finally {
       if (!mounted) return;
       setState(() => _saving = false);
     }
   }
 
-  Future<void> _confirmExcluir({required String numero, required List<ServaModelo> modelos}) async {
+  Future<void> _confirmExcluir(
+      {required String numero, required List<ServaModelo> modelos}) async {
     final cs = Theme.of(context).colorScheme;
     final toDelete = <int>{};
 
@@ -157,7 +166,9 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
       useSafeArea: true,
       showDragHandle: true,
       backgroundColor: cs.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
+      shape: const RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
       builder: (_) {
         return StatefulBuilder(
           builder: (context, setSheetState) {
@@ -172,19 +183,26 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                       Container(
                         width: 44,
                         height: 44,
-                        decoration: BoxDecoration(color: cs.errorContainer, borderRadius: BorderRadius.circular(AppRadius.lg)),
-                        child: Icon(Icons.delete_outline, color: cs.onErrorContainer),
+                        decoration: BoxDecoration(
+                            color: cs.errorContainer,
+                            borderRadius: BorderRadius.circular(AppRadius.lg)),
+                        child: Icon(Icons.delete_outline,
+                            color: cs.onErrorContainer),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Excluir serva', style: Theme.of(context).textTheme.titleLarge),
+                            Text('Excluir serva',
+                                style: Theme.of(context).textTheme.titleLarge),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               'Selecione quais modelos deseja liberar para o número $numero.',
-                              style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium!
+                                  .withColor(cs.onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -219,19 +237,29 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                             padding: const EdgeInsets.all(AppSpacing.lg),
                             child: Text(
                               'Nenhum modelo encontrado para este número. Se isso estiver errado, pode ser que o backend esteja retornando a chave em outro formato — me envie um exemplo completo do /listarservas para esse número.',
-                              style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium!
+                                  .withColor(cs.onSurfaceVariant),
                             ),
                           )
                         : LayoutBuilder(
                             builder: (context, constraints) {
-                              final maxH = constraints.maxHeight.isFinite ? constraints.maxHeight : MediaQuery.sizeOf(context).height;
+                              final maxH = constraints.maxHeight.isFinite
+                                  ? constraints.maxHeight
+                                  : MediaQuery.sizeOf(context).height;
                               return ConstrainedBox(
-                                constraints: BoxConstraints(maxHeight: maxH * 0.45),
+                                constraints:
+                                    BoxConstraints(maxHeight: maxH * 0.45),
                                 child: ListView.separated(
                                   shrinkWrap: true,
                                   padding: EdgeInsets.zero,
                                   itemCount: modelos.length,
-                                  separatorBuilder: (_, __) => Divider(height: 1, thickness: 1, color: cs.outlineVariant.withValues(alpha: 0.35)),
+                                  separatorBuilder: (_, __) => Divider(
+                                      height: 1,
+                                      thickness: 1,
+                                      color: cs.outlineVariant
+                                          .withValues(alpha: 0.35)),
                                   itemBuilder: (context, i) {
                                     final m = modelos[i];
                                     return CheckboxListTile(
@@ -246,18 +274,24 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                                           }
                                         });
                                       },
-                                      controlAffinity: ListTileControlAffinity.leading,
+                                      controlAffinity:
+                                          ListTileControlAffinity.leading,
                                       title: Text(
                                         (m.rifaModeloEmpresa.isNotEmpty
                                                 ? m.rifaModeloEmpresa
-                                                : (m.rifaModeloDescricao.isNotEmpty ? m.rifaModeloDescricao : 'Modelo ${m.rifaModeloId}'))
+                                                : (m.rifaModeloDescricao
+                                                        .isNotEmpty
+                                                    ? m.rifaModeloDescricao
+                                                    : 'Modelo ${m.rifaModeloId}'))
                                             .trim(),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                       subtitle: m.rifaModeloDescricao.isEmpty
                                           ? null
-                                          : Text(m.rifaModeloDescricao, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                          : Text(m.rifaModeloDescricao,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis),
                                     );
                                   },
                                 ),
@@ -273,15 +307,24 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                           ? null
                           : () async {
                               context.pop();
-                              await _excluir(numero: numero, modeloIds: toDelete.toList()..sort());
+                              await _excluir(
+                                  numero: numero,
+                                  modeloIds: toDelete.toList()..sort());
                             },
-                      style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                      style: FilledButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.lg))),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(Icons.delete_outline, color: cs.onPrimary),
                           const SizedBox(width: AppSpacing.sm),
-                          Text('Excluir selecionados', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onPrimary)),
+                          Text('Excluir selecionados',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge!
+                                  .withColor(cs.onPrimary)),
                         ],
                       ),
                     ),
@@ -291,8 +334,15 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                     height: 48,
                     child: TextButton(
                       onPressed: () => context.pop(),
-                      style: TextButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
-                      child: Text('Cancelar', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.primary)),
+                      style: TextButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.lg))),
+                      child: Text('Cancelar',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .withColor(cs.primary)),
                     ),
                   ),
                 ],
@@ -304,16 +354,22 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
     );
   }
 
-  Future<void> _excluir({required String numero, required List<int> modeloIds}) async {
+  Future<void> _excluir(
+      {required String numero, required List<int> modeloIds}) async {
     setState(() => _saving = true);
     try {
-      await context.read<AuthSession>().excluirServa(numero: numero, modeloIds: modeloIds);
+      await context
+          .read<AuthSession>()
+          .excluirServa(numero: numero, modeloIds: modeloIds);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Serva removida: $numero (${modeloIds.length} modelo(s)).')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(
+              'Serva removida: $numero (${modeloIds.length} modelo(s)).')));
       await _loadList();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Falha ao excluir: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Falha ao excluir: $e')));
     } finally {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -326,7 +382,12 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cadastro de servas'),
+        iconTheme: IconThemeData(color: cs.surface),
+        title: Text(
+          'Cadastro de Servas',
+          style: TextStyle(color: cs.surface),
+        ),
+        backgroundColor: cs.primary,
         bottom: TabBar(
           controller: _tab,
           tabs: const [
@@ -353,7 +414,8 @@ class _ServasPageState extends State<ServasPage> with SingleTickerProviderStateM
                   error: _listError,
                   servas: _servas,
                   onRefresh: _loadList,
-                  onExcluir: (serva) => _confirmExcluir(numero: serva.numero, modelos: serva.modelos),
+                  onExcluir: (serva) => _confirmExcluir(
+                      numero: serva.numero, modelos: serva.modelos),
                 ),
                 ServasCreateTab(
                   numeroController: _numeroCtrl,
@@ -438,7 +500,8 @@ class ServasListTab extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: onRefresh,
       color: cs.primary,
-      child: AnimatedSwitcher(duration: const Duration(milliseconds: 200), child: child),
+      child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200), child: child),
     );
   }
 }
@@ -468,16 +531,22 @@ class ServaCard extends StatelessWidget {
                     color: cs.tertiaryContainer.withValues(alpha: 0.8),
                     borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
-                  child: Icon(Icons.bookmark_added_outlined, color: cs.onTertiaryContainer),
+                  child: Icon(Icons.bookmark_added_outlined,
+                      color: cs.onTertiaryContainer),
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Número', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onSurfaceVariant)),
+                      Text('Número',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .withColor(cs.onSurfaceVariant)),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(serva.numero, style: Theme.of(context).textTheme.headlineSmall),
+                      Text(serva.numero,
+                          style: Theme.of(context).textTheme.headlineSmall),
                     ],
                   ),
                 ),
@@ -495,7 +564,8 @@ class ServaCard extends StatelessWidget {
               children: [
                 for (final m in serva.modelos)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md, vertical: AppSpacing.sm),
                     decoration: BoxDecoration(
                       color: cs.surfaceContainerHighest.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(999),
@@ -503,17 +573,23 @@ class ServaCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.style_outlined, size: 16, color: cs.secondary),
+                        Icon(Icons.style_outlined,
+                            size: 16, color: cs.secondary),
                         const SizedBox(width: AppSpacing.sm),
                         Flexible(
                           child: Text(
                             (m.rifaModeloEmpresa.isNotEmpty
                                     ? m.rifaModeloEmpresa
-                                    : (m.rifaModeloDescricao.isNotEmpty ? m.rifaModeloDescricao : 'Modelo ${m.rifaModeloId}'))
+                                    : (m.rifaModeloDescricao.isNotEmpty
+                                        ? m.rifaModeloDescricao
+                                        : 'Modelo ${m.rifaModeloId}'))
                                 .trim(),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onSurfaceVariant),
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge!
+                                .withColor(cs.onSurfaceVariant),
                           ),
                         ),
                       ],
@@ -564,7 +640,9 @@ class ServasCreateTab extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              gradient: Theme.of(context).brightness == Brightness.dark ? AppVisuals.brandGradientDark : AppVisuals.brandGradient,
+              gradient: Theme.of(context).brightness == Brightness.dark
+                  ? AppVisuals.brandGradientDark
+                  : AppVisuals.brandGradient,
               borderRadius: BorderRadius.circular(AppRadius.xl),
             ),
             padding: const EdgeInsets.all(1.2),
@@ -575,27 +653,38 @@ class ServasCreateTab extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Verificar disponibilidade', style: Theme.of(context).textTheme.titleLarge),
+                    Text('Verificar disponibilidade',
+                        style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       'Digite o número e veja em quais modelos ele está disponível para reservar como serva.',
-                      style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium!
+                          .withColor(cs.onSurfaceVariant),
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     TextField(
                       controller: numeroController,
                       focusNode: numeroFocusNode,
                       keyboardType: TextInputType.number,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(11)],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(11)
+                      ],
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => onVerificar(),
                       decoration: InputDecoration(
                         labelText: 'Número',
                         hintText: 'Ex.: 1588',
-                        prefixIcon: Icon(Icons.confirmation_number_outlined, color: cs.primary),
+                        prefixIcon: Icon(Icons.confirmation_number_outlined,
+                            color: cs.primary),
                         filled: true,
-                        fillColor: cs.surfaceContainerHighest.withValues(alpha: 0.45),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.lg), borderSide: BorderSide.none),
+                        fillColor:
+                            cs.surfaceContainerHighest.withValues(alpha: 0.45),
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
+                            borderSide: BorderSide.none),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -603,16 +692,27 @@ class ServasCreateTab extends StatelessWidget {
                       height: 52,
                       child: FilledButton.tonal(
                         onPressed: verificando ? null : onVerificar,
-                        style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                        style: FilledButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(AppRadius.lg))),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (verificando)
-                              SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.4, color: cs.primary))
+                              SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2.4, color: cs.primary))
                             else
                               Icon(Icons.search, color: cs.primary),
                             const SizedBox(width: AppSpacing.sm),
-                            Text('Verificar', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onSurface)),
+                            Text('Verificar',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelLarge!
+                                    .withColor(cs.onSurface)),
                           ],
                         ),
                       ),
@@ -682,7 +782,9 @@ class DisponibilidadeCard extends StatelessWidget {
                 Container(
                   width: 44,
                   height: 44,
-                  decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(AppRadius.lg)),
+                  decoration: BoxDecoration(
+                      color: cs.primaryContainer,
+                      borderRadius: BorderRadius.circular(AppRadius.lg)),
                   child: Icon(Icons.rule_outlined, color: cs.primary),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -690,11 +792,17 @@ class DisponibilidadeCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Resultado', style: Theme.of(context).textTheme.titleLarge),
+                      Text('Resultado',
+                          style: Theme.of(context).textTheme.titleLarge),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        numero.isEmpty ? 'Disponibilidade por modelo' : 'Número $numero • Disponibilidade por modelo',
-                        style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                        numero.isEmpty
+                            ? 'Disponibilidade por modelo'
+                            : 'Número $numero • Disponibilidade por modelo',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium!
+                            .withColor(cs.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -707,7 +815,8 @@ class DisponibilidadeCard extends StatelessWidget {
                 icon: Icons.block_outlined,
                 toneColor: cs.errorContainer,
                 iconColor: cs.onErrorContainer,
-                text: 'Nenhum modelo está disponível para reservar esse número.',
+                text:
+                    'Nenhum modelo está disponível para reservar esse número.',
               )
             else
               Container(
@@ -720,11 +829,17 @@ class DisponibilidadeCard extends StatelessWidget {
                     for (final item in disponiveis)
                       CheckboxListTile(
                         value: selectedModeloIds.contains(item.rifaModeloId),
-                        onChanged: (v) => onToggle(item.rifaModeloId, v == true),
+                        onChanged: (v) =>
+                            onToggle(item.rifaModeloId, v == true),
                         controlAffinity: ListTileControlAffinity.leading,
-                        title: Text(item.rifaModeloDescricao, maxLines: 2, overflow: TextOverflow.ellipsis),
-                        subtitle: Text('ID ${item.rifaModeloId} • ${item.rifaModeloEmpresa}', maxLines: 1, overflow: TextOverflow.ellipsis),
-                        secondary: Icon(Icons.check_circle, color: AppVisuals.success),
+                        title: Text(item.rifaModeloDescricao,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(
+                            'ID ${item.rifaModeloId} • ${item.rifaModeloEmpresa}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                        secondary:
+                            Icon(Icons.check_circle, color: AppVisuals.success),
                       ),
                   ],
                 ),
@@ -734,7 +849,8 @@ class DisponibilidadeCard extends StatelessWidget {
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: EdgeInsets.zero,
-                title: Text('Indisponíveis (${indisponiveis.length})', style: Theme.of(context).textTheme.titleMedium),
+                title: Text('Indisponíveis (${indisponiveis.length})',
+                    style: Theme.of(context).textTheme.titleMedium),
                 children: [
                   Container(
                     decoration: BoxDecoration(
@@ -745,9 +861,14 @@ class DisponibilidadeCard extends StatelessWidget {
                       children: [
                         for (final item in indisponiveis)
                           ListTile(
-                            leading: Icon(Icons.do_not_disturb_on_outlined, color: cs.onSurfaceVariant),
-                            title: Text(item.rifaModeloDescricao, maxLines: 2, overflow: TextOverflow.ellipsis),
-                            subtitle: Text('ID ${item.rifaModeloId} • ${item.rifaModeloEmpresa}', maxLines: 1, overflow: TextOverflow.ellipsis),
+                            leading: Icon(Icons.do_not_disturb_on_outlined,
+                                color: cs.onSurfaceVariant),
+                            title: Text(item.rifaModeloDescricao,
+                                maxLines: 2, overflow: TextOverflow.ellipsis),
+                            subtitle: Text(
+                                'ID ${item.rifaModeloId} • ${item.rifaModeloEmpresa}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis),
                           ),
                       ],
                     ),
@@ -760,13 +881,19 @@ class DisponibilidadeCard extends StatelessWidget {
               height: 52,
               child: FilledButton(
                 onPressed: onCadastrar,
-                style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.lg))),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.bookmark_add_outlined, color: cs.onPrimary),
                     const SizedBox(width: AppSpacing.sm),
-                    Text('Cadastrar serva', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onPrimary)),
+                    Text('Cadastrar serva',
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelLarge!
+                            .withColor(cs.onPrimary)),
                   ],
                 ),
               ),
@@ -794,13 +921,20 @@ class _InlinePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-      decoration: BoxDecoration(color: toneColor, borderRadius: BorderRadius.circular(AppRadius.lg)),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+      decoration: BoxDecoration(
+          color: toneColor, borderRadius: BorderRadius.circular(AppRadius.lg)),
       child: Row(
         children: [
           Icon(icon, color: iconColor),
           const SizedBox(width: AppSpacing.md),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium!.withColor(iconColor))),
+          Expanded(
+              child: Text(text,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium!
+                      .withColor(iconColor))),
         ],
       ),
     );
@@ -834,12 +968,17 @@ class _ServasEmpty extends StatelessWidget {
         const SizedBox(height: 80),
         Icon(Icons.bookmark_border, size: 56, color: cs.onSurfaceVariant),
         const SizedBox(height: AppSpacing.lg),
-        Text('Nenhuma serva cadastrada', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+        Text('Nenhuma serva cadastrada',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: AppSpacing.xs),
         Text(
           'Use a aba “Cadastrar” para verificar um número e reservar nos modelos disponíveis.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+          style: Theme.of(context)
+              .textTheme
+              .bodyMedium!
+              .withColor(cs.onSurfaceVariant),
         ),
       ],
     );
@@ -861,21 +1000,34 @@ class _ServasError extends StatelessWidget {
         const SizedBox(height: 70),
         Icon(Icons.cloud_off_outlined, size: 56, color: cs.onSurfaceVariant),
         const SizedBox(height: AppSpacing.lg),
-        Text('Não foi possível carregar', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+        Text('Não foi possível carregar',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: AppSpacing.xs),
-        Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant)),
+        Text(message,
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium!
+                .withColor(cs.onSurfaceVariant)),
         const SizedBox(height: AppSpacing.lg),
         SizedBox(
           height: 52,
           child: FilledButton.tonal(
             onPressed: onRetry,
-            style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+            style: FilledButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.lg))),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.refresh, color: cs.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Tentar novamente', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onSurface)),
+                Text('Tentar novamente',
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .withColor(cs.onSurface)),
               ],
             ),
           ),

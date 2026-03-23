@@ -50,7 +50,12 @@ class _RifaSelectionPageState extends State<RifaSelectionPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Selecionar rifa'),
+        iconTheme: IconThemeData(color: cs.surface),
+        title: Text(
+          'Selecionar rifa',
+          style: TextStyle(color: cs.surface),
+        ),
+        backgroundColor: cs.primary,
         actions: [
           IconButton(
             tooltip: 'Recarregar',
@@ -76,10 +81,12 @@ class _RifaSelectionPageState extends State<RifaSelectionPage> {
                           child: ListView.separated(
                             physics: const AlwaysScrollableScrollPhysics(),
                             itemCount: _rifas.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: AppSpacing.sm),
                             itemBuilder: (context, index) {
                               final rifa = _rifas[index];
-                              final selected = session.selectedRifa?.id == rifa.id;
+                              final selected =
+                                  session.selectedRifa?.id == rifa.id;
                               return _RifaListTile(
                                 rifa: rifa,
                                 selected: selected,
@@ -90,13 +97,17 @@ class _RifaSelectionPageState extends State<RifaSelectionPage> {
                                   }
 
                                   try {
-                                    await context.read<AuthSession>().selectRifa(rifa);
+                                    await context
+                                        .read<AuthSession>()
+                                        .selectRifa(rifa);
                                     if (context.mounted) context.pop();
                                   } catch (e) {
                                     debugPrint('Failed to select rifa: $e');
                                     if (!context.mounted) return;
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Não foi possível selecionar a rifa.')),
+                                      SnackBar(
+                                          content: Text(
+                                              'Não foi possível selecionar a rifa.')),
                                     );
                                   }
                                 },
@@ -115,7 +126,8 @@ class _RifaListTile extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _RifaListTile({required this.rifa, required this.selected, required this.onTap});
+  const _RifaListTile(
+      {required this.rifa, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +140,8 @@ class _RifaListTile extends StatelessWidget {
     };
 
     return Material(
-      color: selected ? cs.primaryContainer.withValues(alpha: 0.35) : cs.surface,
+      color:
+          selected ? cs.primaryContainer.withValues(alpha: 0.35) : cs.surface,
       borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
         onTap: onTap,
@@ -136,7 +149,8 @@ class _RifaListTile extends StatelessWidget {
         splashFactory: NoSplash.splashFactory,
         highlightColor: Colors.transparent,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg, vertical: AppSpacing.md),
           child: Row(
             children: [
               Container(
@@ -146,7 +160,8 @@ class _RifaListTile extends StatelessWidget {
                   color: statusColor.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(Icons.confirmation_number_outlined, color: statusColor),
+                child: Icon(Icons.confirmation_number_outlined,
+                    color: statusColor),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -164,9 +179,18 @@ class _RifaListTile extends StatelessWidget {
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.xs,
                       children: [
-                        _Pill(label: 'ID ${rifa.id}', icon: Icons.tag, color: cs.onSurfaceVariant),
-                        _Pill(label: rifa.tipo, icon: Icons.category_outlined, color: cs.onSurfaceVariant),
-                        _Pill(label: rifa.dataSorteioFormatada, icon: Icons.event_outlined, color: cs.onSurfaceVariant),
+                        _Pill(
+                            label: 'ID ${rifa.id}',
+                            icon: Icons.tag,
+                            color: cs.onSurfaceVariant),
+                        _Pill(
+                            label: rifa.tipo,
+                            icon: Icons.category_outlined,
+                            color: cs.onSurfaceVariant),
+                        _Pill(
+                            label: rifa.dataSorteioFormatada,
+                            icon: Icons.event_outlined,
+                            color: cs.onSurfaceVariant),
                       ],
                     ),
                   ],
@@ -177,18 +201,23 @@ class _RifaListTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
                     decoration: BoxDecoration(
                       color: statusColor.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       rifa.situacao,
-                      style: Theme.of(context).textTheme.labelMedium!.withColor(statusColor),
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium!
+                          .withColor(statusColor),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  Icon(selected ? Icons.check_circle : Icons.chevron_right, color: selected ? cs.primary : cs.onSurfaceVariant),
+                  Icon(selected ? Icons.check_circle : Icons.chevron_right,
+                      color: selected ? cs.primary : cs.onSurfaceVariant),
                 ],
               ),
             ],
@@ -210,7 +239,8 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 6),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 6),
       decoration: BoxDecoration(
         color: cs.surfaceContainerHighest.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(999),
@@ -220,7 +250,10 @@ class _Pill extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: color),
           const SizedBox(width: AppSpacing.xs),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.labelMedium!.withColor(color)),
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium!.withColor(color)),
         ],
       ),
     );
@@ -270,11 +303,15 @@ class _RifaSelectionError extends StatelessWidget {
               children: [
                 Icon(Icons.cloud_off_outlined, size: 38, color: cs.error),
                 const SizedBox(height: AppSpacing.md),
-                Text('Não foi possível carregar as rifas', style: Theme.of(context).textTheme.titleMedium),
+                Text('Não foi possível carregar as rifas',
+                    style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   message,
-                  style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium!
+                      .withColor(cs.onSurfaceVariant),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -283,13 +320,19 @@ class _RifaSelectionError extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton(
                     onPressed: onRetry,
-                    style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                    style: FilledButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(AppRadius.lg))),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.refresh, color: cs.onPrimary),
                         const SizedBox(width: AppSpacing.sm),
-                        Text('Tentar novamente', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onPrimary)),
+                        Text('Tentar novamente',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge!
+                                .withColor(cs.onPrimary)),
                       ],
                     ),
                   ),
@@ -315,7 +358,8 @@ class _RifaSelectionEmpty extends StatelessWidget {
         children: [
           Icon(Icons.inbox_outlined, size: 40, color: cs.onSurfaceVariant),
           const SizedBox(height: AppSpacing.md),
-          Text('Nenhuma rifa encontrada', style: Theme.of(context).textTheme.titleMedium),
+          Text('Nenhuma rifa encontrada',
+              style: Theme.of(context).textTheme.titleMedium),
         ],
       ),
     );

@@ -600,17 +600,22 @@ class _SaleEntryPageState extends State<SaleEntryPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Vendas'),
+        iconTheme: IconThemeData(color: cs.surface),
+        title: Text(
+          'Vendas',
+          style: TextStyle(color: cs.surface),
+        ),
+        backgroundColor: cs.primary,
         leading: IconButton(
           onPressed: () => context.pop(),
           tooltip: 'Voltar',
-          icon: Icon(Icons.arrow_back, color: cs.onSurface),
+          icon: Icon(Icons.arrow_back, color: cs.surface),
         ),
         actions: [
           IconButton(
             tooltip: 'Selecionar rifa',
             onPressed: () => context.push(AppRoutes.selectRifa),
-            icon: Icon(Icons.confirmation_number_outlined, color: cs.onSurface),
+            icon: Icon(Icons.confirmation_number_outlined, color: cs.surface),
           ),
         ],
       ),
@@ -683,44 +688,12 @@ class _SaleEntryPageState extends State<SaleEntryPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      width: 44,
-                                      height: 44,
-                                      decoration: BoxDecoration(
-                                          color: cs.tertiaryContainer,
-                                          borderRadius: BorderRadius.circular(
-                                              AppRadius.lg)),
-                                      child: Icon(
-                                          Icons.confirmation_number_outlined,
-                                          color: cs.onTertiaryContainer),
-                                    ),
-                                    const SizedBox(width: AppSpacing.md),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text('Rifa selecionada',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelLarge!
-                                                  .withColor(
-                                                      cs.onSurfaceVariant)),
-                                          const SizedBox(height: AppSpacing.xs),
-                                          Text(
-                                            '${selectedRifa.descricao} (ID ${selectedRifa.id})',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
+                                Text(
+                                  '${selectedRifa.descricao} - ${selectedRifa.dataSorteioFormatada}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
                                 ),
                                 const SizedBox(height: AppSpacing.lg),
                                 Text('Consultar número',

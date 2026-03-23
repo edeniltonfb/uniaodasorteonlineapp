@@ -14,7 +14,8 @@ class ChangePasswordPage extends StatefulWidget {
   State<ChangePasswordPage> createState() => _ChangePasswordPageState();
 }
 
-class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTickerProviderStateMixin {
+class _ChangePasswordPageState extends State<ChangePasswordPage>
+    with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _currentCtrl = TextEditingController();
   final _newCtrl = TextEditingController();
@@ -33,9 +34,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
   @override
   void initState() {
     super.initState();
-    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+    _anim = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 420));
     _fade = CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic);
-    _slide = Tween(begin: const Offset(0, 0.05), end: Offset.zero).animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
+    _slide = Tween(begin: const Offset(0, 0.05), end: Offset.zero)
+        .animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
     _anim.forward();
   }
 
@@ -59,7 +62,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
     final value = (v ?? '').trim();
     if (value.isEmpty) return 'Informe a nova senha.';
     if (value.length < 3) return 'Nova senha inválida.';
-    if (value == _currentCtrl.text.trim()) return 'A nova senha deve ser diferente da atual.';
+    if (value == _currentCtrl.text.trim())
+      return 'A nova senha deve ser diferente da atual.';
     return null;
   }
 
@@ -106,7 +110,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Alterar senha'),
+        iconTheme: IconThemeData(color: cs.surface),
+        title: Text(
+          'Alterar senha',
+          style: TextStyle(color: cs.surface),
+        ),
+        backgroundColor: cs.primary,
       ),
       body: SafeArea(
         child: Center(
@@ -133,18 +142,28 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                                   height: 44,
                                   decoration: BoxDecoration(
                                     color: cs.primaryContainer,
-                                    borderRadius: BorderRadius.circular(AppRadius.md),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.md),
                                   ),
-                                  child: Icon(Icons.key_outlined, color: cs.onPrimaryContainer),
+                                  child: Icon(Icons.key_outlined,
+                                      color: cs.onPrimaryContainer),
                                 ),
                                 const SizedBox(width: AppSpacing.md),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text('Segurança', style: Theme.of(context).textTheme.titleLarge),
+                                      Text('Segurança',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleLarge),
                                       const SizedBox(height: AppSpacing.xs),
-                                      Text('Defina uma nova senha numérica', style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant)),
+                                      Text('Defina uma nova senha numérica',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium!
+                                              .withColor(cs.onSurfaceVariant)),
                                     ],
                                   ),
                                 ),
@@ -156,16 +175,24 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                               keyboardType: TextInputType.number,
                               textInputAction: TextInputAction.next,
                               autofillHints: const [AutofillHints.password],
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
                               obscureText: !_showCurrent,
                               decoration: InputDecoration(
                                 labelText: 'Senha atual',
                                 hintText: 'Somente números',
-                                prefixIcon: Icon(Icons.lock_outline, color: cs.primary),
+                                prefixIcon:
+                                    Icon(Icons.lock_outline, color: cs.primary),
                                 suffixIcon: IconButton(
                                   tooltip: _showCurrent ? 'Ocultar' : 'Mostrar',
-                                  onPressed: () => setState(() => _showCurrent = !_showCurrent),
-                                  icon: Icon(_showCurrent ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: cs.onSurfaceVariant),
+                                  onPressed: () => setState(
+                                      () => _showCurrent = !_showCurrent),
+                                  icon: Icon(
+                                      _showCurrent
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: cs.onSurfaceVariant),
                                 ),
                               ),
                               validator: _validateCurrent,
@@ -175,16 +202,24 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                               controller: _newCtrl,
                               keyboardType: TextInputType.number,
                               textInputAction: TextInputAction.next,
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
                               obscureText: !_showNew,
                               decoration: InputDecoration(
                                 labelText: 'Nova senha',
                                 hintText: 'Somente números',
-                                prefixIcon: Icon(Icons.password_outlined, color: cs.primary),
+                                prefixIcon: Icon(Icons.password_outlined,
+                                    color: cs.primary),
                                 suffixIcon: IconButton(
                                   tooltip: _showNew ? 'Ocultar' : 'Mostrar',
-                                  onPressed: () => setState(() => _showNew = !_showNew),
-                                  icon: Icon(_showNew ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: cs.onSurfaceVariant),
+                                  onPressed: () =>
+                                      setState(() => _showNew = !_showNew),
+                                  icon: Icon(
+                                      _showNew
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: cs.onSurfaceVariant),
                                 ),
                               ),
                               validator: _validateNew,
@@ -194,17 +229,25 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                               controller: _confirmCtrl,
                               keyboardType: TextInputType.number,
                               textInputAction: TextInputAction.done,
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
                               obscureText: !_showConfirm,
                               onFieldSubmitted: (_) => _busy ? null : _submit(),
                               decoration: InputDecoration(
                                 labelText: 'Confirmar nova senha',
                                 hintText: 'Repita a nova senha',
-                                prefixIcon: Icon(Icons.verified_outlined, color: cs.primary),
+                                prefixIcon: Icon(Icons.verified_outlined,
+                                    color: cs.primary),
                                 suffixIcon: IconButton(
                                   tooltip: _showConfirm ? 'Ocultar' : 'Mostrar',
-                                  onPressed: () => setState(() => _showConfirm = !_showConfirm),
-                                  icon: Icon(_showConfirm ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: cs.onSurfaceVariant),
+                                  onPressed: () => setState(
+                                      () => _showConfirm = !_showConfirm),
+                                  icon: Icon(
+                                      _showConfirm
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: cs.onSurfaceVariant),
                                 ),
                               ),
                               validator: _validateConfirm,
@@ -218,17 +261,32 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                               height: 52,
                               child: FilledButton(
                                 onPressed: _busy ? null : _submit,
-                                style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                                style: FilledButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                            AppRadius.lg))),
                                 child: AnimatedSwitcher(
                                   duration: const Duration(milliseconds: 200),
                                   child: _busy
-                                      ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: cs.onPrimary))
+                                      ? SizedBox(
+                                          width: 22,
+                                          height: 22,
+                                          child: CircularProgressIndicator(
+                                              strokeWidth: 2.5,
+                                              color: cs.onPrimary))
                                       : Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
                                           children: [
-                                            Icon(Icons.check_circle_outline, color: cs.onPrimary),
-                                            const SizedBox(width: AppSpacing.sm),
-                                            Text('Salvar', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onPrimary)),
+                                            Icon(Icons.check_circle_outline,
+                                                color: cs.onPrimary),
+                                            const SizedBox(
+                                                width: AppSpacing.sm),
+                                            Text('Salvar',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelLarge!
+                                                    .withColor(cs.onPrimary)),
                                           ],
                                         ),
                                 ),
@@ -238,7 +296,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> with SingleTick
                             Text(
                               'Dica: use uma senha numérica forte e evite sequências fáceis.',
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.labelSmall!.withColor(cs.onSurfaceVariant),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelSmall!
+                                  .withColor(cs.onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -275,7 +336,10 @@ class _InlineError extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodySmall!.withColor(cs.onErrorContainer),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall!
+                  .withColor(cs.onErrorContainer),
               softWrap: true,
             ),
           ),

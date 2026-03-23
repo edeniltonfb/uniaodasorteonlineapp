@@ -13,7 +13,8 @@ class WhatsappValidationPage extends StatefulWidget {
   State<WhatsappValidationPage> createState() => _WhatsappValidationPageState();
 }
 
-class _WhatsappValidationPageState extends State<WhatsappValidationPage> with SingleTickerProviderStateMixin {
+class _WhatsappValidationPageState extends State<WhatsappValidationPage>
+    with SingleTickerProviderStateMixin {
   final _phoneCtrl = TextEditingController();
   final _codeCtrl = TextEditingController();
 
@@ -31,9 +32,11 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
   @override
   void initState() {
     super.initState();
-    _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+    _anim = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 420));
     _fade = CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic);
-    _slide = Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
+    _slide = Tween(begin: const Offset(0, 0.04), end: Offset.zero)
+        .animate(CurvedAnimation(parent: _anim, curve: Curves.easeOutCubic));
     _anim.forward();
   }
 
@@ -70,10 +73,13 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
 
     setState(() => _busySend = true);
     try {
-      await context.read<AuthSession>().solicitarCodigoWhatsapp(whatsappDigits: _phoneDigits);
+      await context
+          .read<AuthSession>()
+          .solicitarCodigoWhatsapp(whatsappDigits: _phoneDigits);
       if (!mounted) return;
       setState(() {
-        _info = 'Código enviado. Confira seu WhatsApp e digite os 6 dígitos abaixo.';
+        _info =
+            'Código enviado. Confira seu WhatsApp e digite os 6 dígitos abaixo.';
       });
     } catch (e) {
       if (!mounted) return;
@@ -117,7 +123,12 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Validar WhatsApp'),
+        iconTheme: IconThemeData(color: cs.surface),
+        title: Text(
+          'Validar Whatsapp',
+          style: TextStyle(color: cs.surface),
+        ),
+        backgroundColor: cs.primary,
         automaticallyImplyLeading: false,
       ),
       body: SafeArea(
@@ -144,20 +155,28 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
                                 height: 44,
                                 decoration: BoxDecoration(
                                   color: cs.tertiaryContainer,
-                                  borderRadius: BorderRadius.circular(AppRadius.md),
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.md),
                                 ),
-                                child: Icon(Icons.verified_user_outlined, color: cs.onTertiaryContainer),
+                                child: Icon(Icons.verified_user_outlined,
+                                    color: cs.onTertiaryContainer),
                               ),
                               const SizedBox(width: AppSpacing.md),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Acesso pendente', style: Theme.of(context).textTheme.titleLarge),
+                                    Text('Acesso pendente',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleLarge),
                                     const SizedBox(height: AppSpacing.xs),
                                     Text(
                                       'Para liberar Servas e Vendas, valide seu WhatsApp. Você vai receber um código de 6 dígitos no número informado.',
-                                      style: Theme.of(context).textTheme.bodyMedium!.withColor(cs.onSurfaceVariant),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium!
+                                          .withColor(cs.onSurfaceVariant),
                                     ),
                                   ],
                                 ),
@@ -169,35 +188,55 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
                             controller: _phoneCtrl,
                             keyboardType: TextInputType.phone,
                             textInputAction: TextInputAction.next,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(11), _phoneFormatter],
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(11),
+                              _phoneFormatter
+                            ],
                             decoration: InputDecoration(
                               labelText: 'WhatsApp',
                               hintText: '(11) 91234-5678',
-                              prefixIcon: Icon(Icons.phone_iphone, color: cs.primary),
+                              prefixIcon:
+                                  Icon(Icons.phone_iphone, color: cs.primary),
                             ),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           SizedBox(
                             height: 48,
                             child: FilledButton.tonal(
-                              onPressed: _busySend || _busyValidate ? null : _sendCode,
-                              style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                              onPressed:
+                                  _busySend || _busyValidate ? null : _sendCode,
+                              style: FilledButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadius.lg))),
                               child: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 180),
                                 child: _busySend
-                                    ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5, color: cs.primary))
-                                      : FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          alignment: Alignment.center,
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Icon(Icons.sms_outlined, color: cs.primary),
-                                              const SizedBox(width: AppSpacing.sm),
-                                              Text('Enviar código', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.primary)),
-                                            ],
-                                          ),
+                                    ? SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                            strokeWidth: 2.5,
+                                            color: cs.primary))
+                                    : FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.center,
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.sms_outlined,
+                                                color: cs.primary),
+                                            const SizedBox(
+                                                width: AppSpacing.sm),
+                                            Text('Enviar código',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelLarge!
+                                                    .withColor(cs.primary)),
+                                          ],
                                         ),
+                                      ),
                               ),
                             ),
                           ),
@@ -206,12 +245,19 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
                             controller: _codeCtrl,
                             keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.done,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-                            onFieldSubmitted: (_) => (_busyValidate || _busySend) ? null : _validate(),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(6)
+                            ],
+                            onFieldSubmitted: (_) =>
+                                (_busyValidate || _busySend)
+                                    ? null
+                                    : _validate(),
                             decoration: InputDecoration(
                               labelText: 'Código (6 dígitos)',
                               hintText: '000000',
-                              prefixIcon: Icon(Icons.lock_clock_outlined, color: cs.primary),
+                              prefixIcon: Icon(Icons.lock_clock_outlined,
+                                  color: cs.primary),
                             ),
                           ),
                           if (_info != null) ...[
@@ -226,18 +272,33 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
                           SizedBox(
                             height: 52,
                             child: FilledButton(
-                              onPressed: _busyValidate || _busySend ? null : _validate,
-                              style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
+                              onPressed:
+                                  _busyValidate || _busySend ? null : _validate,
+                              style: FilledButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadius.lg))),
                               child: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 180),
                                 child: _busyValidate
-                                    ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: cs.onPrimary))
+                                    ? SizedBox(
+                                        width: 22,
+                                        height: 22,
+                                        child: CircularProgressIndicator(
+                                            strokeWidth: 2.5,
+                                            color: cs.onPrimary))
                                     : Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
                                         children: [
-                                          Icon(Icons.verified_outlined, color: cs.onPrimary),
+                                          Icon(Icons.verified_outlined,
+                                              color: cs.onPrimary),
                                           const SizedBox(width: AppSpacing.sm),
-                                          Text('Validar e continuar', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.onPrimary)),
+                                          Text('Validar e continuar',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelLarge!
+                                                  .withColor(cs.onPrimary)),
                                         ],
                                       ),
                               ),
@@ -247,9 +308,18 @@ class _WhatsappValidationPageState extends State<WhatsappValidationPage> with Si
                           SizedBox(
                             height: 48,
                             child: TextButton(
-                              onPressed: () => context.read<AuthSession>().logout(reason: 'user requested logout (not validated)'),
-                              style: TextButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
-                              child: Text('Sair', style: Theme.of(context).textTheme.labelLarge!.withColor(cs.primary)),
+                              onPressed: () => context.read<AuthSession>().logout(
+                                  reason:
+                                      'user requested logout (not validated)'),
+                              style: TextButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadius.lg))),
+                              child: Text('Sair',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelLarge!
+                                      .withColor(cs.primary)),
                             ),
                           ),
                         ],
@@ -275,12 +345,20 @@ class _InlineError extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(color: cs.errorContainer, borderRadius: BorderRadius.circular(AppRadius.md)),
+      decoration: BoxDecoration(
+          color: cs.errorContainer,
+          borderRadius: BorderRadius.circular(AppRadius.md)),
       child: Row(
         children: [
           Icon(Icons.error_outline, color: cs.onErrorContainer),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(message, style: Theme.of(context).textTheme.bodySmall!.withColor(cs.onErrorContainer), softWrap: true)),
+          Expanded(
+              child: Text(message,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall!
+                      .withColor(cs.onErrorContainer),
+                  softWrap: true)),
         ],
       ),
     );
@@ -296,12 +374,20 @@ class _InlineInfo extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(color: cs.secondaryContainer, borderRadius: BorderRadius.circular(AppRadius.md)),
+      decoration: BoxDecoration(
+          color: cs.secondaryContainer,
+          borderRadius: BorderRadius.circular(AppRadius.md)),
       child: Row(
         children: [
           Icon(Icons.info_outline, color: cs.onSecondaryContainer),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(message, style: Theme.of(context).textTheme.bodySmall!.withColor(cs.onSecondaryContainer), softWrap: true)),
+          Expanded(
+              child: Text(message,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall!
+                      .withColor(cs.onSecondaryContainer),
+                  softWrap: true)),
         ],
       ),
     );

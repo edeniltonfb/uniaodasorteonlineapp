@@ -221,7 +221,7 @@ ThemeData get lightTheme => ThemeData(
       ),
       brightness: Brightness.light,
       scaffoldBackgroundColor: LightModeColors.lightBackground,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: LightModeColors.lightOnSurface,
         elevation: 0,

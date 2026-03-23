@@ -95,7 +95,11 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('União da Sorte Admin'),
+        backgroundColor: cs.primary,
+        title: Text(
+          'União da Sorte',
+          style: TextStyle(color: cs.surface),
+        ),
         actions: [
           IconButton(
             tooltip: 'Sair',
@@ -103,7 +107,7 @@ class HomePage extends StatelessWidget {
               await context.read<AuthSession>().logout();
               if (context.mounted) context.go('/login');
             },
-            icon: Icon(Icons.logout, color: cs.onSurface),
+            icon: Icon(Icons.logout, color: cs.surface),
           ),
         ],
       ),
@@ -142,10 +146,10 @@ class HomePage extends StatelessWidget {
                                 icon: Icons.person_outline,
                                 label:
                                     'Perfil: ${session.user?.profile ?? '-'}'),
-                            _InfoChip(
+                            /* _InfoChip(
                                 icon: Icons.key_outlined,
                                 label:
-                                    'Senha alterada: ${session.user?.senhaAlterada == true ? 'Sim' : 'Não'}'),
+                                    'Senha alterada: ${session.user?.senhaAlterada == true ? 'Sim' : 'Não'}'),*/
                             _InfoChip(
                                 icon: Icons.tag,
                                 label:
@@ -162,35 +166,41 @@ class HomePage extends StatelessWidget {
                                 .withValues(alpha: 0.55),
                             borderRadius: BorderRadius.circular(AppRadius.lg),
                           ),
-                          child: Row(
+                          child: Column(
                             children: [
-                              Icon(Icons.confirmation_number_outlined,
-                                  color: cs.primary),
-                              const SizedBox(width: AppSpacing.md),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('Rifa selecionada',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelLarge!
-                                            .withColor(cs.onSurfaceVariant)),
-                                    const SizedBox(height: AppSpacing.xs),
-                                    Text(
-                                      selectedRifa == null
-                                          ? 'Nenhuma'
-                                          : '${selectedRifa.descricao} (ID ${selectedRifa.id})',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
+                              Row(
+                                children: [
+                                  Icon(Icons.confirmation_number_outlined,
+                                      color: cs.primary),
+                                  const SizedBox(width: AppSpacing.md),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text('Rifa selecionada',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelLarge!
+                                                .withColor(
+                                                    cs.onSurfaceVariant)),
+                                        const SizedBox(height: AppSpacing.xs),
+                                        Text(
+                                          selectedRifa == null
+                                              ? 'Nenhuma'
+                                              : '${selectedRifa.descricao} - ${selectedRifa.dataSorteioFormatada}',
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium,
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: AppSpacing.md),
+                              const SizedBox(height: AppSpacing.md),
                               FilledButton.tonal(
                                 onPressed: () =>
                                     context.push(AppRoutes.selectRifa),
@@ -232,19 +242,18 @@ class HomePage extends StatelessWidget {
                 childAspectRatio: 1.25,
                 children: [
                   HomeFeatureTile(
-                    title: 'Alterar senha',
-                    subtitle: 'Atualize a senha do usuário',
-                    onTap: () => context.push(AppRoutes.changePassword),
+                    title: 'Vendas',
+                    subtitle: mustValidate
+                        ? 'Bloqueado: valide seu WhatsApp'
+                        : 'Consultar números e registrar venda',
+                    onTap: () => mustValidate
+                        ? _requireValidation(context)
+                        : context.push(AppRoutes.salesEntry),
                   ),
                   HomeFeatureTile(
                     title: 'Selecionar rifa',
                     subtitle: 'Escolha a rifa para operar',
                     onTap: () => context.push(AppRoutes.selectRifa),
-                  ),
-                  HomeFeatureTile(
-                    title: 'Testar impressora',
-                    subtitle: 'Enviar impressão via Bluetooth',
-                    onTap: () => context.push(AppRoutes.printerTest),
                   ),
                   HomeFeatureTile(
                     title: 'Relação de vendas',
@@ -256,15 +265,6 @@ class HomePage extends StatelessWidget {
                         : context.push(AppRoutes.salesList),
                   ),
                   HomeFeatureTile(
-                    title: 'Vendas',
-                    subtitle: mustValidate
-                        ? 'Bloqueado: valide seu WhatsApp'
-                        : 'Consultar números e registrar venda',
-                    onTap: () => mustValidate
-                        ? _requireValidation(context)
-                        : context.push(AppRoutes.salesEntry),
-                  ),
-                  HomeFeatureTile(
                     title: 'Servas',
                     subtitle: mustValidate
                         ? 'Bloqueado: valide seu WhatsApp'
@@ -272,6 +272,16 @@ class HomePage extends StatelessWidget {
                     onTap: () => mustValidate
                         ? _requireValidation(context)
                         : context.push(AppRoutes.servas),
+                  ),
+                  HomeFeatureTile(
+                    title: 'Alterar senha',
+                    subtitle: 'Atualize a senha do usuário',
+                    onTap: () => context.push(AppRoutes.changePassword),
+                  ),
+                  HomeFeatureTile(
+                    title: 'Testar impressora',
+                    subtitle: 'Enviar impressão via Bluetooth',
+                    onTap: () => context.push(AppRoutes.printerTest),
                   ),
                 ],
               ),

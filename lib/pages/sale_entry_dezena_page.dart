@@ -866,7 +866,6 @@ class _SaleEntryDezenasPageState extends State<SaleEntryDezenasPage> {
                                         textAlign: TextAlign.center,
                                         inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(2)],
                                         decoration: InputDecoration(
-                                          hintText: '00',
                                           isDense: true,
                                           contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                                         ),

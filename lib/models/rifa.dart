@@ -8,6 +8,7 @@ class Rifa {
   final String situacao;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final double valorAposta;
 
   const Rifa({
     required this.id,
@@ -17,6 +18,7 @@ class Rifa {
     required this.situacao,
     required this.createdAt,
     required this.updatedAt,
+    required this.valorAposta,
   });
 
   Rifa copyWith({
@@ -27,6 +29,7 @@ class Rifa {
     String? situacao,
     DateTime? createdAt,
     DateTime? updatedAt,
+    double? valorAposta,
   }) {
     return Rifa(
       id: id ?? this.id,
@@ -36,6 +39,7 @@ class Rifa {
       situacao: situacao ?? this.situacao,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      valorAposta: valorAposta ?? this.valorAposta,
     );
   }
 
@@ -61,6 +65,7 @@ class Rifa {
       situacao: (json['situacao'] ?? '') as String,
       createdAt: _parseDate(json['createdAt']) ?? now,
       updatedAt: _parseDate(json['updatedAt']) ?? now,
+      valorAposta: (json['valorAposta'] as num).toDouble(),
     );
   }
 

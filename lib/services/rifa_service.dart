@@ -29,6 +29,7 @@ class RifaService {
               situacao: (item['situacao'] ?? '') as String,
               createdAt: now,
               updatedAt: now,
+              valorAposta: (item['valorAposta'] as num).toDouble(),
             ),
           );
         } catch (e) {

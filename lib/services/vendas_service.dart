@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:unio_da_sorte/models/relacao_vendas.dart';
 import 'package:unio_da_sorte/models/consultar_numero_result.dart';
 import 'package:unio_da_sorte/models/print_command.dart';
+import 'package:unio_da_sorte/models/consultar_bilhete_result.dart';
 import 'package:unio_da_sorte/services/api_client.dart';
 
 class VendasService {
@@ -67,6 +68,7 @@ class VendasService {
     required List<String> numeros,
     required String nomeApostador,
     required String telefoneApostador,
+    String? cidadeApostador,
   }) async {
     final apiRes = await _api.postAny(
       '/registrarvenda',
@@ -75,6 +77,7 @@ class VendasService {
         'numeros': numeros,
         'nomeApostador': nomeApostador,
         'telefoneApostador': telefoneApostador,
+        if (cidadeApostador != null && cidadeApostador.trim().isNotEmpty) 'cidadeApostador': cidadeApostador.trim(),
       },
     );
 
@@ -134,5 +137,15 @@ class VendasService {
     }
 
     return commands;
+  }
+
+  Future<ConsultarBilheteResult> consultarBilhete({required String id}) async {
+    final apiRes = await _api.getJson('/consultarbilhete', queryParameters: {'id': id});
+    final raw = apiRes.data ?? <String, dynamic>{};
+    if (raw.isEmpty) {
+      debugPrint('VendasService consultarBilhete: empty data');
+      return ConsultarBilheteResult(nome: '', whatsapp: '', cidade: '', jogos: const <String>[], createdAt: DateTime.now(), updatedAt: DateTime.now());
+    }
+    return ConsultarBilheteResult.fromJson(raw);
   }
 }

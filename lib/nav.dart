@@ -5,6 +5,7 @@ import 'package:unio_da_sorte/pages/change_password_page.dart';
 import 'package:unio_da_sorte/pages/login_page.dart';
 import 'package:unio_da_sorte/pages/rifa_selection_page.dart';
 import 'package:unio_da_sorte/pages/printer_test_page.dart';
+import 'package:unio_da_sorte/pages/sale_entry_dezena_page.dart';
 import 'package:unio_da_sorte/pages/splash_page.dart';
 import 'package:unio_da_sorte/pages/sales_list_page.dart';
 import 'package:unio_da_sorte/pages/sale_entry_page.dart';
@@ -106,7 +107,9 @@ class GoRouterRefresh {
         GoRoute(
           path: AppRoutes.salesEntry,
           name: 'salesEntry',
-          pageBuilder: (context, state) => const NoTransitionPage(child: SaleEntryPage()),
+        //  pageBuilder: (context, state) => const NoTransitionPage(child: SaleEntryPage()),
+          //pageBuilder: (context, state) => const NoTransitionPage(child: RegistrarApostaPage()),
+          pageBuilder: (context, state) => const NoTransitionPage(child: SaleEntryDezenasPage()),
         ),
         GoRoute(
           path: AppRoutes.servas,

@@ -16,6 +16,7 @@ import 'package:unio_da_sorte/services/bluetooth_printer_service.dart';
 import 'package:unio_da_sorte/services/servas_service.dart';
 import 'package:unio_da_sorte/models/serva.dart';
 import 'package:unio_da_sorte/models/serva_disponibilidade.dart';
+import 'package:unio_da_sorte/models/consultar_bilhete_result.dart';
 
 class AuthSession extends ChangeNotifier {
   static const _storageKeyUser = 'auth.user';
@@ -142,12 +143,17 @@ class AuthSession extends ChangeNotifier {
     required List<String> numeros,
     required String nomeApostador,
     required String telefoneApostador,
-  }) => _vendasService.registrarVenda(
+    String? cidadeApostador,
+  }) =>
+      _vendasService.registrarVenda(
         rifaId: rifaId,
         numeros: numeros,
         nomeApostador: nomeApostador,
         telefoneApostador: telefoneApostador,
+        cidadeApostador: cidadeApostador,
       );
+
+  Future<ConsultarBilheteResult> consultarBilhete({required String id}) => _vendasService.consultarBilhete(id: id);
 
   Future<void> cancelarVenda({required int rifaId, required int vendaOnlineId}) => _vendasService.cancelarVenda(rifaId: rifaId, vendaOnlineId: vendaOnlineId);
 
